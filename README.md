@@ -44,14 +44,6 @@ A aplicação calcula e estima o impacto com base em:
 - Equivalência em **emissões de pessoas durante 1 ano**
 - Equivalência em **árvores plantadas durante 50 anos**
 
-### 🎨 Interface Intuitiva
-
-- **Visão Geral** - estatísticas consolidadas
-- **Cards de Casos** - visualização com badges de impacto
-- **Modal Detalhado** - análise completa com recomendações
-- **Histórico Persistente** - dados em localStorage
-- **100% Responsivo** - desktop, tablet e mobile
-
 ### ⚠️ Classificação de Impacto
 
 | Impacto | Área |
@@ -60,25 +52,6 @@ A aplicação calcula e estima o impacto com base em:
 | Médio | 11 a 100 hectares |
 | Alto | 101 a 1.000 hectares |
 | Crítico | Acima de 1.000 hectares |
-
----
-
-## 🏗️ Arquitetura do Projeto
-
-```
-deforestation/
-├── index.html              # Página principal
-├── README.md              # Este arquivo
-├── script/
-│   ├── app.js             # Lógica principal
-│   ├── calculator.js      # Cálculos e estimativas
-│   ├── config.js          # Constantes e dados
-│   ├── routes-data.js     # Gerenciamento de dados
-│   └── ui.js              # Interação com interface
-└── style/
-    └── style.css          # Estilos responsivos
-```
-
 ---
 
 ## 🛠️ Tecnologias
@@ -88,34 +61,7 @@ deforestation/
 - **JavaScript ES6+** - Lógica vanilla
 - **LocalStorage** - Persistência de dados
 - **GitHub Copilot** - Assistência no desenvolvimento 🤖
-
----
-
-## 🚀 Como Usar
-
-### Abrir no Navegador
-
-```bash
-# Opção 1: Abrir direto
-# Clique em index.html
-
-# Opção 2: Servidor local (Python)
-python -m http.server 8000
-
-# Opção 3: Servidor local (Node.js)
-npx http-server
-```
-
-Acesse: `http://localhost:8000`
-
-### ⌨️ Atalhos
-
-| Atalho | Ação |
-|--------|------|
-| `Ctrl/Cmd + K` | Limpar formulário |
-| `Ctrl/Cmd + E` | Exportar histórico |
-| `Esc` | Fechar modal |
-
+  
 ---
 
 ## 🤖 Desenvolvido com GitHub Copilot
@@ -157,5 +103,3 @@ Projeto educacional de código aberto.
 Desenvolvido durante o bootcamp **GitHub Copilot - Código na Prática** da DIO
 
 ---
-
-**Desenvolvido com ❤️ e 🤖 GitHub Copilot**
