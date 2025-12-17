@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora de Desmatamento Florestal no Brasil - Monitore e calcule áreas desmatadas">
+    <title>Desmatamento Florestal - Brasil</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+    <!-- Cabeçalho Principal -->
+    <header class="main-header">
+        <nav class="navbar" role="navigation" aria-label="Navegação principal">
+            <div class="logo">
+                <h1>🌳 Desmatamento Florestal</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#calculator">Calculadora</a></li>
+                <li><a href="#results">Resultados</a></li>
+                <li><a href="#about">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+            <h2 id="hero-title">Monitoramento do Desmatamento no Brasil</h2>
+            <p>Calcule e visualize dados sobre o desmatamento florestal brasileiro</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        
+        <!-- Estatísticas Gerais -->
+        <section id="overview" class="overview-section" aria-labelledby="overview-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="overview-title">Visão Geral do Desmatamento</h2>
+                    <p>Dados consolidados de casos registrados no Brasil</p>
+                </header>
+
+                <article class="stats-grid" id="overview-stats">
+                    <!-- Preenchido dinamicamente -->
+                </article>
+            </div>
+        </section>
+
+        <!-- Casos Registrados -->
+        <section id="calculator" class="calculator-section" aria-labelledby="calculator-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="calculator-title">Casos de Desmatamento Registrados</h2>
+                    <p>Clique em um caso para ver detalhes completos</p>
+                </header>
+
+                <!-- Grid de Cards de Casos -->
+                <div id="cases-grid" class="cases-grid">
+                    <!-- Preenchido dinamicamente -->
+                </div>
+
+                <!-- Formulário Oculto (opcional para adicionar novos casos) -->
+                <details class="add-case-toggle">
+                    <summary>➕ Adicionar Novo Caso</summary>
+                    <form id="deforestation-form" class="calculator-form" role="form" aria-label="Formulário de cálculo">
+                    
+                    <!-- Seleção de Bioma -->
+                    <fieldset class="form-group">
+                        <legend>Selecione o Bioma Brasileiro</legend>
+                        <select id="biome" name="biome" required aria-required="true">
+                            <option value="">Escolha um bioma...</option>
+                            <option value="amazonia">Amazônia</option>
+                            <option value="cerrado">Cerrado</option>
+                            <option value="mata-atlantica">Mata Atlântica</option>
+                            <option value="caatinga">Caatinga</option>
+                            <option value="pampa">Pampa</option>
+                            <option value="pantanal">Pantanal</option>
+                        </select>
+                    </fieldset>
+
+                    <!-- Estado -->
+                    <fieldset class="form-group">
+                        <legend>Estado</legend>
+                        <select id="state" name="state" required aria-required="true">
+                            <option value="">Selecione o estado...</option>
+                            <option value="AC">Acre</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="PA">Pará</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="TO">Tocantins</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="BA">Bahia</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="PR">Paraná</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                        </select>
+                    </fieldset>
+
+                    <!-- Área -->
+                    <fieldset class="form-group">
+                        <legend>Área Desmatada</legend>
+                        <label for="area">
+                            Área (em hectares):
+                            <input 
+                                type="number" 
+                                id="area" 
+                                name="area" 
+                                min="0" 
+                                step="0.01" 
+                                required 
+                                aria-required="true"
+                                placeholder="Ex: 100.5"
+                            >
+                        </label>
+                    </fieldset>
+
+                    <!-- Período -->
+                    <fieldset class="form-group">
+                        <legend>Período de Análise</legend>
+                        <div class="date-range">
+                            <label for="start-date">
+                                Data Inicial:
+                                <input 
+                                    type="date" 
+                                    id="start-date" 
+                                    name="start-date" 
+                                    required 
+                                    aria-required="true"
+                                >
+                            </label>
+                            <label for="end-date">
+                                Data Final:
+                                <input 
+                                    type="date" 
+                                    id="end-date" 
+                                    name="end-date" 
+                                    required 
+                                    aria-required="true"
+                                >
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Tipo de Desmatamento -->
+                    <fieldset class="form-group">
+                        <legend>Tipo de Desmatamento</legend>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="type" value="legal" checked>
+                                <span>Legal (Autorizado)</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="type" value="illegal">
+                                <span>Ilegal</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="type" value="unknown">
+                                <span>Não Identificado</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Causa -->
+                    <fieldset class="form-group">
+                        <legend>Causa Principal (opcional)</legend>
+                        <select id="cause" name="cause">
+                            <option value="">Selecione...</option>
+                            <option value="agriculture">Agricultura</option>
+                            <option value="livestock">Pecuária</option>
+                            <option value="mining">Mineração</option>
+                            <option value="urbanization">Urbanização</option>
+                            <option value="logging">Extração de Madeira</option>
+                            <option value="fire">Incêndio</option>
+                            <option value="other">Outros</option>
+                        </select>
+                    </fieldset>
+
+                    <!-- Botões de Ação -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Adicionar Caso
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            Limpar
+                        </button>
+                    </div>
+                </form>
+                </details>
+            </div>
+        </section>
+
+        <!-- Seção de Resultados -->
+        <section id="results" class="results-section" aria-labelledby="results-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="results-title">Resultados da Análise</h2>
+                </header>
+
+                <!-- Área de Resultados (será preenchida dinamicamente) -->
+                <div id="results-container" class="results-container" aria-live="polite" aria-atomic="true">
+                    <div class="empty-state">
+                        <p>Preencha o formulário acima para visualizar os resultados</p>
+                    </div>
+                </div>
+
+                <!-- Cards de Estatísticas -->
+                <article class="stats-grid" id="stats-grid" hidden>
+                    <div class="stat-card">
+                        <h3>Área Total</h3>
+                        <p class="stat-value" id="stat-area">-</p>
+                        <p class="stat-unit">hectares</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Equivalente a</h3>
+                        <p class="stat-value" id="stat-equivalent">-</p>
+                        <p class="stat-unit">campos de futebol</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>CO₂ Liberado</h3>
+                        <p class="stat-value" id="stat-co2">-</p>
+                        <p class="stat-unit">toneladas (est.)</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3>Impacto</h3>
+                        <p class="stat-value" id="stat-impact">-</p>
+                        <p class="stat-unit">classificação</p>
+                    </div>
+                </article>
+
+                <!-- Detalhes e Gráfico -->
+                <article id="details-section" class="details-section" hidden>
+                    <h3>Detalhes da Análise</h3>
+                    <div class="details-content">
+                        <dl class="details-list">
+                            <dt>Bioma:</dt>
+                            <dd id="detail-biome">-</dd>
+                            
+                            <dt>Estado:</dt>
+                            <dd id="detail-state">-</dd>
+                            
+                            <dt>Período:</dt>
+                            <dd id="detail-period">-</dd>
+                            
+                            <dt>Tipo:</dt>
+                            <dd id="detail-type">-</dd>
+                            
+                            <dt>Causa:</dt>
+                            <dd id="detail-cause">-</dd>
+                        </dl>
+                        
+                        <!-- Área para gráfico ou visualização adicional -->
+                        <div class="chart-container" id="chart-container">
+                            <!-- Canvas ou SVG para gráfico -->
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção Informativa -->
+        <section id="about" class="about-section" aria-labelledby="about-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="about-title">Sobre o Projeto</h2>
+                </header>
+                
+                <article class="about-content">
+                    <div class="info-card">
+                        <h3>🌲 Importância das Florestas Brasileiras</h3>
+                        <p>
+                            O Brasil abriga alguns dos biomas mais importantes do planeta, incluindo a Amazônia, 
+                            o maior reservatório de biodiversidade da Terra. O monitoramento do desmatamento é 
+                            fundamental para a preservação ambiental.
+                        </p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>📊 Como Funciona</h3>
+                        <p>
+                            Esta calculadora permite estimar o impacto do desmatamento com base em dados de área, 
+                            localização e período. Os cálculos incluem estimativas de CO₂ liberado e conversões 
+                            para facilitar a compreensão da magnitude do desmatamento.
+                        </p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>🎯 Objetivo</h3>
+                        <p>
+                            Conscientizar sobre o desmatamento florestal no Brasil através de dados concretos 
+                            e visualizações intuitivas, facilitando o entendimento do impacto ambiental.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="main-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2025 Desmatamento Florestal Brasil - Projeto Educacional</p>
+            <p>Dados baseados em estimativas para fins educacionais</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script/config.js"></script>
+    <script src="script/calculator.js"></script>
+    <script src="script/routes-data.js"></script>
+    <script src="script/ui.js"></script>
+    <script src="script/app.js"></script>
+</body>
+</html>
